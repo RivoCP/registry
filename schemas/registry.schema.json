@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/RivoCP/registry/main/schemas/registry.schema.json",
+  "title": "RivoCP Extension & Theme Store Registry",
+  "type": "object",
+  "required": ["schema_version", "registry", "updated_at", "extensions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "registry": { "type": "string", "minLength": 3 },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "extensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "category", "version", "min_rivocp_version", "official", "author", "license", "repository", "summary", "capabilities"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+          "name": { "type": "string", "minLength": 2, "maxLength": 128 },
+          "type": { "type": "string", "enum": ["module", "theme", "addon"] },
+          "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.-]+)?$" },
+          "min_rivocp_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "official": { "type": "boolean" },
+          "author": { "type": "string", "minLength": 2 },
+          "license": { "type": "string", "minLength": 2 },
+          "repository": { "type": "string", "pattern": "^https://" },
+          "download_url": { "type": "string", "pattern": "^https://" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "summary": { "type": "string", "minLength": 10, "maxLength": 500 },
+          "capabilities": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["web_server", "db_server", "mail_server", "dns_server", "file_server", "firewall_server"] }
+          },
+          "theme_colors": {
+            "type": "object",
+            "properties": {
+              "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "surface": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          },
+          "install_command": { "type": "string" },
+          "uninstall_command": { "type": "string" },
+          "default_enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

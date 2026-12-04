@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/RivoCP/registry/main/schemas/extension.schema.json",
+  "id": "theme-my-brand",
+  "name": "My Brand Filament 5 Theme",
+  "type": "theme",
+  "version": "1.0.0",
+  "min_rivocp_version": "3.3.0",
+  "license": "MIT",
+  "entrypoint": "dist/theme.css",
+  "capabilities": ["web_server"],
+  "permissions": ["admin"]
+}

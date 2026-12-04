@@ -1,0 +1,67 @@
+name: Validate Registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-registry:
+    name: Validate registry.json & Manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate JSON syntax, unique IDs, HTTPS-only URLs & SHA-256 format
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          with open('registry.json', 'r', encoding='utf-8') as f:
+              data = json.load(f)
+
+          assert data.get('schema_version') == '1.0', 'schema_version must be 1.0'
+          exts = data.get('extensions', [])
+          assert isinstance(exts, list) and len(exts) > 0, 'extensions must be non-empty list'
+
+          seen = set()
+          for e in exts:
+              eid = e['id']
+              assert re.match(r'^[a-z0-9][a-z0-9-]{1,62}$', eid), f'Invalid id: {eid}'
+              assert eid not in seen, f'Duplicate extension id: {eid}'
+              seen.add(eid)
+              assert e['type'] in ('module', 'theme', 'addon'), f'Invalid type for {eid}'
+              assert e['repository'].startswith('https://'), f'Non-HTTPS repository for {eid}'
+              if 'download_url' in e:
+                  assert e['download_url'].startswith('https://'), f'Non-HTTPS download_url for {eid}'
+                  assert re.match(r'^[a-f0-9]{64}$', e.get('sha256', '')), f'download_url requires 64-hex sha256 for {eid}'
+
+          for path in [
+              'schemas/registry.schema.json',
+              'schemas/extension.schema.json',
+              'templates/sample-module/rivocp-extension.json',
+              'templates/sample-theme/rivocp-theme.json',
+          ]:
+              with open(path, 'r', encoding='utf-8') as f:
+                  json.load(f)
+
+          print(f'Validated {len(exts)} RivoCP registry entries & all schemas successfully.')
+          PY
