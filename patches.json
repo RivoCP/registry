@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-05T11:00:00Z",
+  "patches": [
+    {
+      "id": "HF-2026-12-05-01",
+      "title": "MTA-STS CNAME & Beszel Dashboard Fallback Hotfix",
+      "description": "Ensures mta-sts.<domain> CNAME is included in recommended mail DNS records and Beszel widget fails closed cleanly when unreachable.",
+      "severity": "recommended",
+      "applies_to": ">=0.1.0",
+      "released_at": "2026-12-05",
+      "files": [],
+      "post_actions": [
+        "filament:optimize"
+      ]
+    }
+  ]
+}
