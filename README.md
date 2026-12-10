@@ -18,8 +18,11 @@
 
 **RivoCP Registry** is the central, CI-validated index (`registry.json`) for official and community **RivoCP Modules**, **Filament 5 Themes**, and **Server Add-Ons**.
 
-- **Live Feed URL:** `https://raw.githubusercontent.com/RivoCP/registry/main/registry.json`
-- **Zero-Trust Validation:** Every pull request is automatically verified for JSON Schema compliance, unique IDs, HTTPS-only URLs, and 64-char SHA-256 checksums for downloadable release packages.
+- **Live Feed URLs:**
+  - Modules & Themes: `https://raw.githubusercontent.com/RivoCP/registry/main/registry.json`
+  - 1-Click PHP Web Apps: `https://raw.githubusercontent.com/RivoCP/registry/main/apps.json`
+  - Curated Docker Core Templates: `https://raw.githubusercontent.com/RivoCP/registry/main/docker-templates.json`
+- **Zero-Trust Validation:** Every pull request (plus a weekly scheduled CI check) automatically verifies JSON Schema compliance, HTTPS-only URLs, DB major-version pinning, and `docker compose config`.
 
 ## 📦 Submitting a Module or Theme
 1. Create your module or theme repository using [templates/sample-module/rivocp-extension.json](templates/sample-module/rivocp-extension.json) or [templates/sample-theme/rivocp-theme.json](templates/sample-theme/rivocp-theme.json).

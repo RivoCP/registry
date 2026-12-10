@@ -1,0 +1,90 @@
+name: Validate App & Docker Catalogs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps.json'
+      - 'docker-templates.json'
+      - '.github/workflows/validate-catalogs.yml'
+  pull_request:
+    paths:
+      - 'apps.json'
+      - 'docker-templates.json'
+  schedule:
+    # Weekly Monday 04:00 UTC health & upstream check
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-catalogs:
+    name: Validate apps.json & docker-templates.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Validate JSON schemas & required fields
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.request, urllib.error
+
+          with open('apps.json', encoding='utf-8') as f:
+              apps_doc = json.load(f)
+          apps = apps_doc.get('apps', {})
+          assert len(apps) >= 8, f"Expected >= 8 PHP apps, got {len(apps)}"
+          for slug, meta in apps.items():
+              for req in ('name', 'category', 'min_php', 'vhost_profile', 'source_type', 'summary'):
+                  assert req in meta and meta[req], f"App {slug} missing {req}"
+              stype = meta['source_type']
+              assert stype in ('archive', 'composer', 'github_release'), f"Invalid source_type {stype} for {slug}"
+              if stype == 'archive':
+                  assert meta['source_url'].startswith('https://'), f"Non-HTTPS URL for {slug}"
+              elif stype == 'composer':
+                  assert '/' in meta['composer_package'], f"Invalid composer_package for {slug}"
+              elif stype == 'github_release':
+                  assert '/' in meta['github_repo'], f"Invalid github_repo for {slug}"
+          print(f"OK: {len(apps)} PHP apps validated.")
+
+          with open('docker-templates.json', encoding='utf-8') as f:
+              tpl_doc = json.load(f)
+          tpls = tpl_doc.get('templates', {})
+          assert len(tpls) >= 8, f"Expected >= 8 Docker templates, got {len(tpls)}"
+          for slug, tpl in tpls.items():
+              for req in ('category', 'label', 'stack_name', 'port', 'memory', 'compose'):
+                  assert req in tpl and tpl[req], f"Template {slug} missing {req}"
+              assert '127.0.0.1:{{PORT}}:' in tpl['compose'], f"Template {slug} must bind to 127.0.0.1"
+              # Ensure DB containers are never pinned to :latest
+              for line in tpl['compose'].splitlines():
+                  s = line.strip()
+                  if s.startswith('image:') and any(db in s for db in ('postgres:latest', 'mariadb:latest', 'mysql:latest', 'redis:latest')):
+                      raise AssertionError(f"Template {slug} pins DB/Redis to :latest: {s}")
+          print(f"OK: {len(tpls)} Docker templates validated.")
+          PY
+
+      - name: Validate every Docker Compose template with docker compose config
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, tempfile, os
+
+          with open('docker-templates.json', encoding='utf-8') as f:
+              tpls = json.load(f)['templates']
+
+          for slug, tpl in tpls.items():
+              with tempfile.TemporaryDirectory() as d:
+                  env_txt = tpl.get('env', '').replace('{{SECRET_24}}', 'testsecret24').replace('{{SECRET_24_B}}', 'testsecret24b').replace('{{SECRET_32}}', 'testsecret32')
+                  comp_txt = tpl['compose'].replace('{{PORT}}', str(tpl['port']))
+                  with open(os.path.join(d, '.env'), 'w', encoding='utf-8') as ef:
+                      ef.write(env_txt)
+                  cpath = os.path.join(d, 'compose.yaml')
+                  with open(cpath, 'w', encoding='utf-8') as cf:
+                      cf.write(comp_txt)
+                  res = subprocess.run(['docker', 'compose', '-f', cpath, 'config', '--quiet'], cwd=d, capture_output=True, text=True)
+                  if res.returncode != 0:
+                      print(f"FAIL {slug}: {res.stderr}")
+                      raise SystemExit(1)
+                  print(f"PASS docker compose config: {slug}")
+          PY

@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Curated 1-Click PHP Web App catalog (`apps.json`) with 14 official upstream apps (WordPress, Nextcloud, Laravel, Matomo, BookStack, Joomla, Drupal, MediaWiki, TYPO3, Contao, Flarum, PrestaShop, Grav, FreshRSS) supporting `archive`, `composer`, and `github_release` sources.
+- Curated Docker Compose Core Templates catalog (`docker-templates.json`) with 10 major-version-pinned stacks (Vaultwarden, Uptime Kuma, n8n, WordPress, Nextcloud, Forgejo, Paperless-ngx, Umami, Ghost, Immich) bound strictly to `127.0.0.1`.
+- Automated weekly GitHub Actions validation workflow (`.github/workflows/validate-catalogs.yml`) verifying `apps.json` and `docker-templates.json` schemas, DB version pinning, and `docker compose config`.
 - Initial `registry.json` v1.0 catalog with official RivoCP modules (`phpmyadmin`, `filemanager` FileGator v8, `crowdsec`), server add-ons (`addon-borgbackup`, `addon-valkey`, `addon-docker-runtime`), and Filament 5 themes (`theme-rivocp-midnight`, `theme-rivocp-emerald`, `theme-rivocp-slate`).
 - Strict JSON Schemas (`schemas/registry.schema.json`, `schemas/extension.schema.json`) and starter manifest templates (`templates/sample-module/`, `templates/sample-theme/`).
 - SHA-pinned GitHub Actions validation (`validate.yml`) and security scanning (`security.yml`: CodeQL, Trivy SARIF, OpenSSF Scorecard), `SECURITY.md`, `CODEOWNERS`, and `dependabot.yml`.
