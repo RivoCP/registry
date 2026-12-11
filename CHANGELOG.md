@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- **Licensing (`LICENSE`, `README.md`):** Switched `RivoCP/registry` to **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** under `RivoCP Project`.
+
 ### Added
 - Curated 1-Click PHP Web App catalog (`apps.json`) with 14 official upstream apps (WordPress, Nextcloud, Laravel, Matomo, BookStack, Joomla, Drupal, MediaWiki, TYPO3, Contao, Flarum, PrestaShop, Grav, FreshRSS) supporting `archive`, `composer`, and `github_release` sources.
 - Curated Docker Compose Core Templates catalog (`docker-templates.json`) with 10 major-version-pinned stacks (Vaultwarden, Uptime Kuma, n8n, WordPress, Nextcloud, Forgejo, Paperless-ngx, Umami, Ghost, Immich) bound strictly to `127.0.0.1`.
