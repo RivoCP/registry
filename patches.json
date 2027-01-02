@@ -12,8 +12,8 @@
       "files": [
         {
           "target_path": "app/Filament/Resources/MailDomains/Tables/MailDomainsTable.php",
-          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/1bad921/panel/app/Filament/Resources/MailDomains/Tables/MailDomainsTable.php",
-          "sha256": "f1462e99a0583040960497029cda14f6cf603fa2af76826c570cc25c82770929"
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/2c302af/panel/app/Filament/Resources/MailDomains/Tables/MailDomainsTable.php",
+          "sha256": "6dad2c66d57ae2eeaf0c95d2e4973aff66f465ecf88e8bb8203417f093bc568f"
         },
         {
           "target_path": "app/Filament/Resources/MailDomains/Pages/ListMailDomains.php",
