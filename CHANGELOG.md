@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **Micro-Patch `HF-2027-01-02-01` (`patches.json`):** First production `v1.0.0` signed micro-patch hardening `patch-alert-banner.blade.php` (pinned to `RivoCP/rivocp@49a031e` with verified SHA-256).
+
 ## [1.0.0] - 2027-01-02
 
 ### Added

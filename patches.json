@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:00:00Z",
+  "updated_at": "2027-01-02T10:33:00Z",
   "patches": [
+    {
+      "id": "HF-2027-01-02-01",
+      "title": "Crash-Proof Admin Patch Alert Banner (Cache Guard)",
+      "description": "Hardens the global Admin Patch Alert Banner with a defensive try/catch guard so transient file-cache permission issues can never cause HTTP 500 errors on panel pages.",
+      "severity": "high",
+      "applies_to": ">=1.0.0 <1.0.1",
+      "released_at": "2027-01-02",
+      "files": [
+        {
+          "target_path": "resources/views/filament/components/patch-alert-banner.blade.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/49a031e/panel/resources/views/filament/components/patch-alert-banner.blade.php",
+          "sha256": "e1e8f0c4eadc145bd99a2f17745455e1d338b59fe0d26aa6a1cc82dda872ce36"
+        }
+      ],
+      "post_actions": [
+        "view:clear",
+        "filament:optimize"
+      ]
+    },
     {
       "id": "HF-2026-12-05-01",
       "title": "MTA-STS CNAME & Beszel Dashboard Fallback Hotfix",
