@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:40:00Z",
+  "updated_at": "2027-01-02T10:55:00Z",
   "patches": [
+    {
+      "id": "HF-2027-01-02-03",
+      "title": "Suppress False 'Leave Site?' Unsaved Changes Prompts",
+      "description": "Tracks genuine user edits and suppresses Filament's browser beforeunload warning whenever no form field was actually modified.",
+      "severity": "recommended",
+      "applies_to": ">=1.0.0 <1.0.2",
+      "released_at": "2027-01-02",
+      "files": [
+        {
+          "target_path": "resources/views/filament/components/panel-polish.blade.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/35c5425/panel/resources/views/filament/components/panel-polish.blade.php",
+          "sha256": "081d1f0d2197293d6266e9e92bdd7d3d1789518474e1ee1e907439b5bce9db7a"
+        }
+      ],
+      "post_actions": [
+        "view:clear"
+      ]
+    },
     {
       "id": "HF-2027-01-02-02",
       "title": "Security Audit: Contextual Fix Buttons & CRITICAL-First Sorting",
