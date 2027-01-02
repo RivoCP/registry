@@ -1,7 +1,30 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:55:00Z",
+  "updated_at": "2027-01-02T11:15:00Z",
   "patches": [
+    {
+      "id": "HF-2027-01-02-04",
+      "title": "Overhauled Mail Domains Table (Mailboxes, Security Icons & Live DNS Check)",
+      "description": "Adds clickable Mailboxes & Aliases counters, active security feature icon chips, clickable live Mail-DNS status check, and compact ActionGroup menu to Mail Domains.",
+      "severity": "recommended",
+      "applies_to": ">=1.0.0 <1.0.2",
+      "released_at": "2027-01-02",
+      "files": [
+        {
+          "target_path": "app/Filament/Resources/MailDomains/Tables/MailDomainsTable.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/1bad921/panel/app/Filament/Resources/MailDomains/Tables/MailDomainsTable.php",
+          "sha256": "f1462e99a0583040960497029cda14f6cf603fa2af76826c570cc25c82770929"
+        },
+        {
+          "target_path": "app/Filament/Resources/MailDomains/Pages/ListMailDomains.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/1bad921/panel/app/Filament/Resources/MailDomains/Pages/ListMailDomains.php",
+          "sha256": "7e25ff783a9609becded7b6f6089bc3140be3e0571926e7af6291623d5c66dd0"
+        }
+      ],
+      "post_actions": [
+        "filament:optimize"
+      ]
+    },
     {
       "id": "HF-2027-01-02-03",
       "title": "Suppress False 'Leave Site?' Unsaved Changes Prompts",
