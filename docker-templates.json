@@ -20,6 +20,15 @@
       "env": "SIGNUPS_ALLOWED=false\nWEBSOCKET_ENABLED=true\nADMIN_TOKEN={{SECRET_32}}\n",
       "compose": "services:\n  vaultwarden:\n    image: vaultwarden/server:latest\n    restart: unless-stopped\n    env_file: .env\n    ports:\n      - \"127.0.0.1:{{PORT}}:80\"\n    volumes:\n      - vw_data:/data\n\nvolumes:\n  vw_data:\n"
     },
+    "crowdsec-web-ui": {
+      "category": "Security",
+      "label": "CrowdSec Web UI — Security Dashboard, Fleet Agent & Cloudflare Shield",
+      "stack_name": "crowdsec-web-ui",
+      "port": 8096,
+      "memory": "512m",
+      "env": "CONFIG_INSTANCE_LAPI_URL=http://host.docker.internal:8085\nCONFIG_INSTANCE_LAPI_AUTH_USERNAME=rivocp-webui\nCONFIG_INSTANCE_LAPI_AUTH_PASSWORD={{SECRET_24}}\nCONFIG_AUTH_SESSION_SECRET={{SECRET_32}}\nCONFIG_STORAGE_WAL_ENABLED=true\n",
+      "compose": "services:\n  crowdsec-web-ui:\n    image: ghcr.io/goover/crowdsec-web-ui:latest\n    restart: unless-stopped\n    env_file: .env\n    extra_hosts:\n      - \"host.docker.internal:host-gateway\"\n    ports:\n      - \"127.0.0.1:{{PORT}}:3000\"\n    volumes:\n      - crowdsec_webui_data:/app/data\n\nvolumes:\n  crowdsec_webui_data:\n"
+    },
     "n8n": {
       "category": "Automation",
       "label": "n8n — Workflow Automation & AI Agents",

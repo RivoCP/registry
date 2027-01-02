@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **CrowdSec Web UI Addon & 1-Click Docker Template (`registry.json`, `docker-templates.json`):** Added official `addon-crowdsec-web-ui` (`gOOvER/crowdsec-web-ui`, `AGPL-3.0`) and 1-click Docker Compose template `crowdsec-web-ui` (`ghcr.io/goover/crowdsec-web-ui:latest` bound to `127.0.0.1:8096` with CrowdSec LAPI `host.docker.internal:8085` and WAL SQLite).
+
 ## [0.0.3] - 2026-12-11
 
 ### Changed

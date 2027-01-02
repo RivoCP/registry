@@ -55,6 +55,23 @@
       "default_enabled": true
     },
     {
+      "id": "addon-crowdsec-web-ui",
+      "name": "CrowdSec Web UI",
+      "type": "addon",
+      "category": "Security",
+      "version": "1.0.0",
+      "min_rivocp_version": "3.3.0",
+      "official": true,
+      "author": "gOOvER",
+      "license": "AGPL-3.0",
+      "repository": "https://github.com/gOOvER/crowdsec-web-ui",
+      "summary": "Self-hosted CrowdSec dashboard with geo attack map, IP Inspector (CTI), alert explorer, fleet auto-enrollment, Cloudflare Free-Tier Shield, and embedded RivoCP panel integration.",
+      "capabilities": ["firewall_server", "web_server", "mail_server"],
+      "install_command": "docker pull ghcr.io/goover/crowdsec-web-ui:latest",
+      "uninstall_command": "docker rm -f rivocp-crowdsec-web-ui",
+      "default_enabled": false
+    },
+    {
       "id": "addon-borgbackup",
       "name": "BorgBackup Offsite Engine",
       "type": "addon",
