@@ -69,7 +69,7 @@
       "capabilities": ["firewall_server", "web_server", "mail_server"],
       "install_command": "docker pull ghcr.io/goover/crowdsec-web-ui:latest",
       "uninstall_command": "docker rm -f rivocp-crowdsec-web-ui",
-      "default_enabled": false
+      "default_enabled": true
     },
     {
       "id": "addon-borgbackup",
