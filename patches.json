@@ -1,7 +1,31 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:33:00Z",
+  "updated_at": "2027-01-02T10:40:00Z",
   "patches": [
+    {
+      "id": "HF-2027-01-02-02",
+      "title": "Security Audit: Contextual Fix Buttons & CRITICAL-First Sorting",
+      "description": "Sorts Security Audit findings CRITICAL-first and adds contextual 1-click Fix buttons jumping directly to the affected Mail Domain, Website/TLS, Firewall, CrowdSec, PHP, or Updates page.",
+      "severity": "recommended",
+      "applies_to": ">=1.0.0 <1.0.1",
+      "released_at": "2027-01-02",
+      "files": [
+        {
+          "target_path": "app/Filament/Pages/SecurityAuditPage.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/a434ad2/panel/app/Filament/Pages/SecurityAuditPage.php",
+          "sha256": "d45f246ff0eee34ae76b967a2ac99ec21945a2c07ea4663848b2f178ff51c1f6"
+        },
+        {
+          "target_path": "resources/views/filament/pages/security-audit.blade.php",
+          "url": "https://raw.githubusercontent.com/RivoCP/rivocp/a434ad2/panel/resources/views/filament/pages/security-audit.blade.php",
+          "sha256": "443d4dc6c9ee9e1fd2c895c65225bfdf9758903a4f963e3a0f8f0102e63f7427"
+        }
+      ],
+      "post_actions": [
+        "view:clear",
+        "filament:optimize"
+      ]
+    },
     {
       "id": "HF-2027-01-02-01",
       "title": "Crash-Proof Admin Patch Alert Banner (Cache Guard)",
